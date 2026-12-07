@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.PNG" alt="PRISM logo" width="120">
+</p>
+
 # PRISM
 
 **Refracting Visual Representations into Traceable Semantic Evidence for Brain Visual Decoding**
