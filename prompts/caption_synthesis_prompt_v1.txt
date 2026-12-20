@@ -1,0 +1,12 @@
+The clues are coarse, potentially noisy semantic predictions rather than exact visual descriptions. 
+Interpret them jointly and infer the most likely concrete scene they point to.
+
+Do not mechanically expand every clue or add unnecessary scenery. 
+When clues overlap, prioritize the interpretation that best explains the main subject and its setting. 
+Use a specific noun for the main subject whenever possible, and keep the description focused on what is most likely visible in the image.
+
+Return compact JSON:
+{"caption": string}
+
+Clues:
+{clues}

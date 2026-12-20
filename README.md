@@ -16,7 +16,27 @@ Decoding visual information from neural recordings promises insight into how the
 
 ## Resources
 
-Code, qualitative examples, and supplementary materials will be added to this repository.
+The implementation is available in [src](src), with [prompt templates](prompts) and [Python dependencies](requirements.txt).
+
+## Included components
+
+1. `src/eeg_preprocessing.py`: channel selection, event epoching, baseline correction, resampling, and train-fitted multivariate noise normalization (MVNN). Output layout: condition × repetition × channel × time.
+2. `src/visual_embedding.py`: DINOv2-Large block-16 CLS embedding extraction (`dinov2_layer16`, 1024 dimensions).
+3. `src/eeg_visual_alignment.py`: EEG encoder, visual projector, and symmetric contrastive alignment in a shared representation space.
+4. `src/visual_to_66d.py`: ridge mapping from DINOv2 layer-16 visual embeddings to a 66-dimensional behavioral representation.
+5. `src/eeg_to_66d.py`: readout fitted on aligned visual representations and applied to aligned EEG representations.
+6. `src/semantic_prompting.py`: prompt-only builders for the two LLM-facing text steps. 
+7. `src/wordnet_consensus.py`: noun-synset grounding and consensus WordNet path construction for generated concept guesses.
+8. `prompts/`: standalone prompt templates for concept proposal and caption synthesis.
+
+## Data interfaces
+
+All paths are provided through command-line arguments and may be relative.
+
+- Raw EEG session (`.npz`): `data` with shape `[channels, samples]`, `channel_names`, `channel_types`, scalar `sampling_rate`, and MNE-format `events` with shape `[n_events, 3]`.
+- Preprocessed EEG (`.npz`): `eeg` with shape `[conditions, repetitions, 63, time]`, plus `condition_ids`, `channel_names`, and `times`.
+- Image manifest: one image path per line, resolved relative to the manifest.
+- Feature/target arrays: NumPy `.npy` matrices with matched row order.
 
 ## Citation
 

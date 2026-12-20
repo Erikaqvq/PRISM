@@ -1,0 +1,7 @@
+You are guessing a concrete visual concept from attribute evidence.
+Do not simply repeat an attribute. Infer specific object or scene nouns that could plausibly produce the whole evidence pattern.
+Return exactly 5 guesses as compact JSON: [{"guess": string}].
+
+
+Evidence:
+{attribute_evidence_block}
